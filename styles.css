@@ -1,21 +1,21 @@
 :root {
-  --bg: linear-gradient(135deg, #ff0080 0%, #ff6b6b 25%, #ffd93d 50%, #6bcf7f 75%, #4d96ff 100%);
-  --card: rgba(255, 255, 255, 0.95);
-  --text: #2d3436;
-  --accent: #ff0080;
-  --secondary: #ffd93d;
-  --glass: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.5);
+  --bg: #000000;
+  --card: #1a1a1a;
+  --text: #ffffff;
+  --accent: #ff00ff;
+  --secondary: #00ffff;
+  --highlight: #ffff00;
+  --border: #333333;
 }
 
 .light {
-  --bg: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #a29bfe 50%, #fd79a8 75%, #6c5ce7 100%);
-  --card: rgba(255, 255, 255, 0.95);
-  --text: #2d3436;
-  --accent: #e17055;
-  --secondary: #00cec9;
-  --glass: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(255, 255, 255, 0.6);
+  --bg: #ffffff;
+  --card: #f5f5f5;
+  --text: #000000;
+  --accent: #ff0080;
+  --secondary: #0080ff;
+  --highlight: #ff8000;
+  --border: #cccccc;
 }
 
 * {
@@ -41,9 +41,8 @@ header {
   padding: 15px 20px;
   font-weight: 700;
   font-size: 1.5rem;
-  backdrop-filter: blur(20px);
-  background: var(--glass);
-  border-bottom: 1px solid var(--glass-border);
+  background: var(--card);
+  border-bottom: 2px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -56,24 +55,24 @@ header {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
 }
 
 .theme-toggle {
   border: none;
   padding: 12px 16px;
   border-radius: 50px;
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--bg);
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 1.2rem;
 }
 
 .theme-toggle:hover {
-  transform: scale(1.05);
-  background: var(--accent);
+  transform: scale(1.1);
+  background: var(--secondary);
 }
 
 .container {
@@ -92,9 +91,8 @@ input, select {
   width: 100%;
   padding: 15px;
   border-radius: 15px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass);
-  backdrop-filter: blur(20px);
+  border: 2px solid var(--border);
+  background: var(--card);
   color: var(--text);
   font-size: 1rem;
   margin-bottom: 15px;
@@ -109,7 +107,7 @@ input::placeholder {
 input:focus, select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.3);
 }
 
 #suggestions {
@@ -118,21 +116,21 @@ input:focus, select:focus {
   left: 0;
   right: 0;
   background: var(--card);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  border: 2px solid var(--border);
   border-radius: 15px;
   max-height: 200px;
   overflow-y: auto;
   z-index: 1000;
   display: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .suggestion-item {
-  padding: 12px 15px;
+  padding: 15px;
   cursor: pointer;
   transition: all 0.2s ease;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
 }
 
 .suggestion-item:last-child {
@@ -141,7 +139,7 @@ input:focus, select:focus {
 
 .suggestion-item:hover {
   background: var(--accent);
-  color: white;
+  color: var(--bg);
 }
 
 .suggestion-item:active {
@@ -149,10 +147,12 @@ input:focus, select:focus {
 }
 
 h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.8rem;
+  font-weight: 400;
+  font-family: 'Fredoka One', cursive;
   margin: 30px 0 20px 0;
-  color: var(--text);
+  color: var(--highlight);
+  text-shadow: 2px 2px 0px var(--accent);
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -163,7 +163,7 @@ h3:hover {
 
 .flash-container {
   position: relative;
-  height: 300px;
+  height: 350px;
   margin-bottom: 40px;
   perspective: 1000px;
 }
@@ -174,7 +174,7 @@ h3:hover {
   left: 50%;
   transform: translate(-50%, -50%);
   color: var(--text);
-  opacity: 0.6;
+  opacity: 0.7;
   font-size: 1.1rem;
   text-align: center;
   z-index: 1;
@@ -182,9 +182,10 @@ h3:hover {
 
 .flash {
   position: absolute;
-  width: 280px;
-  height: 200px;
-  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  width: 300px;
+  height: 220px;
+  background: var(--card);
+  border: 3px solid var(--accent);
   border-radius: 25px;
   padding: 20px;
   display: flex;
@@ -194,9 +195,7 @@ h3:hover {
   text-align: center;
   cursor: grab;
   transition: transform 0.3s ease;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
   z-index: 10;
   animation: bounceIn 0.6s ease-out;
 }
@@ -206,26 +205,26 @@ h3:hover {
 }
 
 .flash b {
-  font-size: 2rem;
+  font-size: 2.5rem;
   margin-bottom: 10px;
-  color: white;
+  color: var(--highlight);
+  font-family: 'Fredoka One', cursive;
 }
 
 .flash p {
   font-size: 1rem;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text);
 }
 
 .card {
   background: var(--card);
-  backdrop-filter: blur(20px);
   padding: 20px;
   border-radius: 20px;
   margin-top: 15px;
   transition: all 0.3s ease;
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   position: relative;
   overflow: hidden;
 }
@@ -236,32 +235,35 @@ h3:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 6px;
   background: linear-gradient(90deg, var(--accent), var(--secondary));
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: var(--accent);
+  box-shadow: 0 20px 40px rgba(255, 0, 255, 0.3);
 }
 
 .word {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
+  font-family: 'Fredoka One', cursive;
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
+  color: var(--highlight);
 }
 
 .favorite {
   cursor: pointer;
-  font-size: 1.5rem;
+  font-size: 2rem;
   transition: transform 0.2s ease;
 }
 
 .favorite:hover {
-  transform: scale(1.2);
+  transform: scale(1.3);
 }
 
 .example {
@@ -277,23 +279,32 @@ h3:hover {
 
 .similar span {
   background: var(--accent);
-  padding: 8px 12px;
-  border-radius: 20px;
+  padding: 10px 15px;
+  border-radius: 25px;
   margin: 5px;
   display: inline-block;
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg);
+  border: 2px solid var(--accent);
   transform: rotate(-1deg);
 }
 
 .similar span:nth-child(2n) {
-  transform: rotate(1deg);
+  transform: rotate(2deg);
+}
+
+.similar span:nth-child(3n) {
+  transform: rotate(-2deg);
 }
 
 .similar span:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 5px 15px rgba(253, 121, 168, 0.4);
+  transform: translateY(-3px) scale(1.1);
+  background: var(--secondary);
+  border-color: var(--secondary);
+  box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
 }
 
 /* Responsive Design */
