@@ -303,11 +303,44 @@ function selectSuggestion(term) {
   searchWord(term);
 }
 
+// Navigation
+function initNavigation() {
+  const navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const screen = btn.dataset.screen;
+      switchScreen(screen);
+    });
+  });
+  switchScreen('flashcards'); // Default
+}
+
+function switchScreen(screenName) {
+  // Hide all screens
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+  // Show selected screen
+  const targetScreen = document.querySelector(`.screen[data-screen="${screenName}"]`);
+  if (targetScreen) {
+    targetScreen.classList.add('active');
+  }
+  // Update nav buttons
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  const activeBtn = document.querySelector(`.nav-btn[data-screen="${screenName}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
+}
+
 // Offline cache (basic)
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
 // Init
+initNavigation();
 loadFlash();
 renderFavorites();

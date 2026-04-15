@@ -355,16 +355,35 @@ h3:hover {
   }
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Fredoka One', cursive;
+}
+
+.nav-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.nav-btn:hover {
+  background: var(--secondary);
+  color: var(--bg);
 }
 
 @keyframes bounceIn {

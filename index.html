@@ -15,28 +15,40 @@
 </header>
 
 <div class="container">
-  <div class="search-section">
-    <input id="search" placeholder="Spill the tea... search that slang! ☕" />
-    <div id="suggestions"></div>
-    <select id="region" multiple>
-      <option value="all">All</option>
-      <option value="uk">UK</option>
-      <option value="us">US</option>
-      <option value="india">India</option>
-    </select>
+  <div class="screen" data-screen="flashcards">
+    <h3>🔥 Slang Swipe Party 🎉</h3>
+    <div class="flash-container" id="flash">
+      <div class="swipe-instruction">👈 Swipe to vibe or nah 👉</div>
+    </div>
   </div>
 
-  <h3>🔥 Slang Swipe Party 🎉</h3>
-  <div class="flash-container" id="flash">
-    <div class="swipe-instruction">👈 Swipe to vibe or nah 👉</div>
+  <div class="screen" data-screen="search">
+    <div class="search-section">
+      <input id="search" placeholder="Spill the tea... search that slang! ☕" />
+      <div id="suggestions"></div>
+      <select id="region" multiple>
+        <option value="all">All</option>
+        <option value="uk">UK</option>
+        <option value="us">US</option>
+        <option value="india">India</option>
+      </select>
+    </div>
+
+    <h3>📖 Fresh Word Drops 💧</h3>
+    <div id="results"></div>
   </div>
 
-  <h3>📖 Fresh Word Drops 💧</h3>
-  <div id="results"></div>
-
-  <h3>⭐ My Lit Slang Collection 🔥</h3>
-  <div id="favorites"></div>
+  <div class="screen" data-screen="list">
+    <h3>⭐ My Lit Slang Collection 🔥</h3>
+    <div id="favorites"></div>
+  </div>
 </div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-screen="flashcards">🔥 Flashcards</button>
+  <button class="nav-btn" data-screen="search">🔍 Search</button>
+  <button class="nav-btn" data-screen="list">📋 My List</button>
+</nav>
 
 <script src="script.js"></script>
 </body>
